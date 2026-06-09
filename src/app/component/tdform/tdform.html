@@ -1,0 +1,54 @@
+<div class="container">
+    <h2>Modulo di registrazione</h2>
+
+    <form #userForm="ngForm" (ngSubmit)="onSubmit(userForm)">
+
+        <label for="firstName">FirstName:</label>
+        <input type="text" id="firstName" name="firstName" class="form-control" required [(ngModel)]="user.firstName"
+            #firstName="ngModel" />
+
+        @if (firstName.invalid && (firstName.dirty || firstName.touched)) {
+        <div class="alert">
+            @if (firstName.hasError('required')) {
+            <span>Firstname è obbligatorio.</span>
+            }
+        </div>
+        }
+        <br />
+
+        <label for="lastName">Lastname:</label>
+        <input type="text" id="lastName" name="lastName" class="form-control" required [(ngModel)]="user.lastName"
+            #lastName="ngModel" />
+
+        @if (lastName.invalid && (lastName.dirty || lastName.touched)) {
+        <div class="alert">
+            @if (lastName.hasError('required')) {
+            <span>Lastname è obbligatorio.</span>
+            }
+        </div>
+        }
+        <br />
+
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" class="form-control" required email [(ngModel)]="user.email"
+            #email="ngModel" />
+
+        @if (email.invalid && (email.dirty || email.touched)) {
+        <div class="alert">
+            @if (email.hasError('required')) { <span>L'email è obbligatoria.</span> }
+            @if (email.hasError('email')) { <span>Inserisci un formato email valido.</span> }
+        </div>
+        }
+        <br />
+
+        <label for="age">Età:</label>
+        <input type="number" id="age" name="age" class="form-control" required [(ngModel)]="user.age" #age="ngModel" />
+
+        @if (age.invalid && (age.dirty || age.touched)) {
+        <div class="alert">Campo obbligatorio.</div>
+        }
+        <br />
+
+        <button type="submit" class="btn btn-primary" [disabled]="userForm.invalid">Invia</button>
+    </form>
+</div>
